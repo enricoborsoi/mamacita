@@ -1,11 +1,49 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <title>Il mio sito</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo per te</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root { --sfondo:#4a1f3d; --carta:#fffaf0; --inchiostro:#2b1b2a; --nastro:#e2a93b; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+         padding: 24px 16px; background: var(--sfondo); color: var(--inchiostro);
+         font-family: Georgia, serif; }
+  main { width: 100%; max-width: 440px; background: var(--carta); padding: 56px 28px 32px;
+         text-align: center; border-radius: 4px; position: relative;
+         box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  main::before { content: ""; position: absolute; top: 0; bottom: 0; left: 22px; width: 10px;
+                 background: var(--nastro); opacity: .85; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 9vw, 2.6rem);
+       line-height: 1.15; padding-left: 12px; }
+  .dedica { font-family: Caveat, cursive; font-size: 1.65rem; line-height: 1.35;
+            margin: 24px 0 8px; padding-left: 12px; }
+  .firma { font-family: Caveat, cursive; font-size: 1.5rem; text-align: right; margin-bottom: 32px; }
+  .player { padding-left: 12px; }
+  audio { width: 100%; }
+  #errore { margin-top: 12px; font-size: .95rem; }
+</style>
 </head>
 <body>
-    <h1>Ciao!</h1>
-    <p>Questa è la mia pagina pubblicata su GitHub.</p>
+<main>
+  <!-- ====== MODIFICA QUI I TESTI ====== -->
+  <h1>Per te</h1>
+  <p class="dedica">Scrivi qui la tua dedica.<br>Questa canzone è il mio regalo: mettiti comodo e premi play.</p>
+  <p class="firma">Con affetto, Enrico</p>
+  <!-- ================================== -->
+
+  <div class="player">
+    <audio id="brano" controls preload="metadata" src="canzone.mp3"></audio>
+    <p id="errore" hidden>La canzone non si carica. Controlla che il file si chiami canzone.mp3.</p>
+  </div>
+</main>
+<script>
+  document.getElementById('brano').addEventListener('error', function () {
+    document.getElementById('errore').hidden = false;
+  });
+</script>
 </body>
 </html>
